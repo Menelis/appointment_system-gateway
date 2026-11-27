@@ -1,4 +1,4 @@
-# Use a base image with Java 25 or the Java version your Spring Boot 3 app uses)
+# Use a base image with Java 25 or the Java version your Spring Boot 4 app uses)
 FROM amazoncorretto:25.0.5
 
 # Set the working directory inside the container
