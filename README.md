@@ -38,11 +38,12 @@ Reactive API gateway for the **Appointment System** microservices ecosystem, bui
 
 ## Environment Variables
 
-Before starting the gateway, configure the following required environment variable:
+Before starting the gateway, configure the following required environment variables:
 
 | Variable | Required | Example Value | Description |
 | :--- | :---: | :--- | :--- |
 | `SPRING_PROFILES_ACTIVE` | Yes | `default` | Active Spring profile(s) for the API gateway. |
+| `SPRING_CLOUD_CONFIG_LABEL` | Yes | `dev` | Git branch/label used by Spring Cloud Config Server to fetch the correct configuration. |
 
 ---
 
@@ -51,7 +52,15 @@ Before starting the gateway, configure the following required environment variab
 ### Windows (Command Prompt)
 ```shell
 SET SPRING_PROFILES_ACTIVE=default
+SET SPRING_CLOUD_CONFIG_LABEL=dev
 
 mvn spring-boot:run
 ```
 
+### Linux / macOS
+```shell
+export SPRING_PROFILES_ACTIVE=default
+export SPRING_CLOUD_CONFIG_LABEL=dev
+
+mvn spring-boot:run
+```
