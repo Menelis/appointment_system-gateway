@@ -1,15 +1,18 @@
 spring:
   application:
     name: appointment-gateway
+
   cloud:
     config:
       enabled: false
 app:
+
   open-api:
     info:
       title: Appointment API Gateway Service - TEST
       description: Appointment API Gateway Service
       version: 1.0.0
+
   cors:
     allowed-origins:
       - http://localhost:9001
@@ -31,9 +34,11 @@ app:
     - "/v1/admin/**"
   user-routes:
     - "/v1/admin/**"
+
 springdoc:
   api-docs:
     path: /v3/api-docs
+
   swagger-ui:
     path: /swagger-ui.html
     operations-sorter: method
@@ -44,3 +49,6 @@ springdoc:
       - name: auth-service
         url: http://localhost:9001/auth/v3/api-docs
 
+logging:
+  level:
+    root: INFO

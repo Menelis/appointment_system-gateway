@@ -1,75 +1,57 @@
 # Appointment System Gateway
- - This is [Spring Cloud Gateway](https://spring.io/projects/spring-cloud-gateway) which provide route to APIs and provide cross-cutting concerns to them such as security.
- - It relays token to microservices using ``TokenRelay`` feature
- - It build with Webflux because:
-   - Reactive and Non-blocking: Leverages the reactive programming model with Project Reactor, enabling non-blocking I/O and efficient resource utilization. This is ideal for high-concurrency scenarios and real-time applications where low latency is critical.
-### Existing public Docker Image
- - There is an already existing public image you can use without building the new one if you not making code changes:
-   - Image - ```docker.io/menelismthembu12/appointment-api-gateway```
-   - Tag - ```1.0.3```
- - The service allows config to be externalized using config-server.
-```yaml
-spring:
-  application:
-    name: appointment-gateway
-    gateway:
-      server:
-        webflux:
-          default-filters:
-            - TokenRelay=
-          routes:
-            - id: branch-service
-              uri: http://{service_name}:{namespace}:8080
-              predicates:
-                - Path=/api/v1/branch/**,/api/v1/province/**,/api/v1/city/**
-            - id: appointment-service
-              uri: http://{service_name}:{namespace}:8080
-              predicates:
-                - Path=/api/v1/appointment/**,/api/v1/slot/**
-  security:
-    oauth2:
-      resourceserver:
-        jwt:
-          jwk-set-uri: http://auth-server/oauth2/jwks
-          issuer-uri: http://auth-server
-app:
-  open-api:
-    info:
-      title: Appointment API Gateway Service
-      description: Appointment API Gateway Service
-      version: 1.0.0
-  cors:
-    allowed-origins:
-      - https://appointment-ui.local/ # UI
-    allowed-methods:
-      - "*"
-    allowed-headers:
-      - "*"
-    max-age: 3600
-  white-list:
-    - "/v3/api-docs/**"
-    - "/swagger-ui/**"
-    - "/auth-service/swagger-ui/**"
-    - "/auth-service/v3/api-docs/**"
-    - "/api/v1/account/**"
-    - "/branch-service/swagger-ui/**"
-    - "/branch-service/v3/api-docs/**"
-    - "/appointment-service/swagger-ui/**"
-    - "/appointment-service/v3/api-docs/**"
-  admin-routes:
-    - "/api/v1/branch/admin/**"
-springdoc:
-  api-docs:
-    path: /v3/api-docs
-  swagger-ui:
-    path: /swagger-ui.html
-    operations-sorter: method
-    doc-expansion: none
-    urls:
-      - name: gateway-service
-        url: ${springdoc.api-docs.path}
-      - name: branch-service
-        url: http://{service_name}.{namespace}:8080/branch-service/v3/api-docs
-      - name: appointment-service
-        url: http://{service_name}.{namespace}:8080/appointment-service/v3/api-docs
+
+Reactive API gateway for the **Appointment System** microservices ecosystem, built with Spring Boot and Spring Cloud Gateway (WebFlux). It handles request routing, externalized configuration via Spring Cloud Config, OAuth2 security (resource server and client), and OpenAPI documentation (`appointment-api-gateway` v2.0.0).
+
+## Tech Stack & Dependencies
+
+* **Java:** 25
+* **Spring Boot:** 4.1.2
+* **Spring Cloud:** 2025.1.4 (`spring-cloud-starter-gateway-server-webflux`, `spring-cloud-starter-config`)
+* **Security:** Spring Boot OAuth2 (`spring-boot-starter-oauth2-resource-server`, `spring-boot-starter-oauth2-client`)
+* **API Documentation:** SpringDoc OpenAPI (`springdoc-openapi-starter-webflux-ui` 3.2.0)
+* **Observability:** Spring Boot Actuator (`health`, `probes` with liveness & readiness states)
+* **Utilities:** Lombok
+* **Build & Code Quality:**
+  * Maven (`spring-boot-maven-plugin`)
+  * Checkstyle (`maven-checkstyle-plugin` 3.6.0 with `custom_check_style.xml` and `za.co:code-format:1.0.0`)
+  * Spotless (`spotless-maven-plugin` 3.10.4 with Palantir Java Format 2.102.0 and POM sorting)
+
+---
+
+## Configuration Overview
+
+* **Application Name:** `appointment-api-gateway` (`@project.artifactId@`)
+* **Server Port:** `9001`
+* **Config Server Import:** `configserver:http://localhost:8888`
+* **Actuator Endpoints Exposed:** `/actuator/health`, `/actuator/health/liveness`, `/actuator/health/readiness`
+
+---
+
+## Prerequisites
+
+* JDK 25+
+* Maven 3.9+ (or Maven Wrapper)
+* Access to internal Maven repository to resolve `za.co:code-format:1.0.0`
+* Spring Cloud Config Server running at `http://localhost:8888`
+
+---
+
+## Environment Variables
+
+Before starting the gateway, configure the following required environment variable:
+
+| Variable | Required | Example Value | Description |
+| :--- | :---: | :--- | :--- |
+| `SPRING_PROFILES_ACTIVE` | Yes | `default` | Active Spring profile(s) for the API gateway. |
+
+---
+
+## Running the Application
+
+### Windows (Command Prompt)
+```shell
+SET SPRING_PROFILES_ACTIVE=default
+
+mvn spring-boot:run
 ```
+
