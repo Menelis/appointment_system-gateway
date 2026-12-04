@@ -12,7 +12,11 @@ management:
 spring:
   application:
     name: @project.artifactId@
+---
+spring:
   config:
+    activate:
+      on-profile: "!test & !integration & !local"
     import: configserver:http://localhost:8888
 
 server:
